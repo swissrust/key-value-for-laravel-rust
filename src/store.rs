@@ -16,10 +16,13 @@ const LARGEST_VALUE: usize = 1024 * 1024;
 /// How many values are remembered at most.
 const MOST_REMEMBERED: usize = 10_000;
 
+/// When a value was read, and what it was. `None` is remembered too: the key had no value.
+type Remembered = (Instant, Option<Value>);
+
 /// What the provider registers: where values that were read are remembered.
 pub struct Memory {
     remember_for: Duration,
-    remembered: Mutex<HashMap<(String, String), (Instant, Option<Value>)>>,
+    remembered: Mutex<HashMap<(String, String), Remembered>>,
 }
 
 impl Memory {
