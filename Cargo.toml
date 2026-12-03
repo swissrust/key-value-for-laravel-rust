@@ -1,6 +1,6 @@
 [package]
 name = "key-value-for-laravel-rust"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 rust-version = "1.99"
 description = "A durable key-value store for Laravel for Rust applications: typed settings, counters, and markers that are kept in your database and must not be lost."
@@ -11,6 +11,14 @@ readme = "README.md"
 keywords = ["laravel", "key-value", "settings", "store", "database"]
 categories = ["web-programming", "database"]
 include = ["/src/**", "/skills/**", "/database/**", "/build.rs", "/Cargo.toml", "/README.md", "/LICENSE.md", "/CHANGELOG.md"]
+
+[package.metadata.docs.rs]
+features = ["docs-rs"]
+
+[features]
+# The framework's database needs a driver to build. Your application chooses one; this one is
+# only for building the documentation.
+docs-rs = ["laravel-rust/database-sqlite"]
 
 [lib]
 name = "kv"
