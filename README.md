@@ -164,6 +164,8 @@ With the [MCP package](https://crates.io/crates/mcp-for-laravel-rust) and `KV_AG
 
 Values are whatever you stored, so the tools are off unless you turn them on. There is no tool that writes.
 
+A caller with a token of its own (`MCP_TOKENS`) needs an ability for these tools: `kv.read` for `kv_keys`, `kv_get`. The owner of `MCP_TOKEN` and `mcp:serve` at the terminal may call them all.
+
 The package ships an [agent skill](https://agentskills.io), which `laravel mcp:install` writes to `.agents/skills`.
 
 ## Configuration

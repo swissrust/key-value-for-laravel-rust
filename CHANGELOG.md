@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+
+- The tools for agents need an ability from callers with a token of their own: `kv.read` for `kv_keys`, `kv_get`. Nothing changes for `MCP_TOKEN` and for `mcp:serve`.
+- Needs MCP for Laravel Rust 1.2.
+
 ## 0.1.0
 
 - `kv::set`, `kv::get`, `kv::get_or`, `kv::has`, and `kv::forget`: values of any type `serde` can write, kept in one table of the application's database and read back as the type asked for.

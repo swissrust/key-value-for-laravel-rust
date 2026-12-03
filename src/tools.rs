@@ -15,6 +15,7 @@ pub(crate) fn register() {
         .optional_text("prefix", "Only keys that start with this.")
         .closed_world()
         .idempotent()
+        .requires("kv.read")
         .handle(|arguments| async move {
             let keys = crate::scope(arguments["scope"].as_str().unwrap_or_default())
                 .keys(arguments["prefix"].as_str().unwrap_or_default())
@@ -37,6 +38,7 @@ pub(crate) fn register() {
         )
         .closed_world()
         .idempotent()
+        .requires("kv.read")
         .handle(|arguments| async move {
             let key = arguments["key"].as_str().unwrap_or_default();
             let value = crate::scope(arguments["scope"].as_str().unwrap_or_default())
