@@ -241,8 +241,8 @@ impl Store {
     }
 
     /// Adds to a counter and returns what it is now. A key without a value counts from zero.
-    /// Adding is one statement in the database, so two processes that count at the same time
-    /// never count the same number twice.
+    /// Adding and reading happen in one transaction in the database, so two processes that count
+    /// at the same time never get the same number.
     ///
     /// # Errors
     ///
