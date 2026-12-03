@@ -1,0 +1,27 @@
+[package]
+name = "key-value-for-laravel-rust"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "A durable key-value store for Laravel for Rust applications: typed settings, counters, and markers that are kept in your database and must not be lost."
+license = "MIT"
+repository = "https://github.com/swissrust/key-value-for-laravel-rust"
+homepage = "https://crates.io/crates/key-value-for-laravel-rust"
+readme = "README.md"
+keywords = ["laravel", "key-value", "settings", "store", "database"]
+categories = ["web-programming", "database"]
+include = ["/src/**", "/skills/**", "/database/**", "/build.rs", "/Cargo.toml", "/README.md", "/LICENSE.md", "/CHANGELOG.md"]
+
+[lib]
+name = "kv"
+
+[dependencies]
+laravel-rust = { version = "0.1", default-features = false, features = ["database"] }
+mcp-for-laravel-rust = "1.1.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+
+[dev-dependencies]
+laravel-rust = { version = "0.1", default-features = false, features = ["database-sqlite"] }
+tokio = { version = "1", features = ["macros", "rt"] }

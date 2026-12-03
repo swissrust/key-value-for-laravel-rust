@@ -1,0 +1,10 @@
+# Changelog
+
+## 0.1.0
+
+- `kv::set`, `kv::get`, `kv::get_or`, `kv::has`, and `kv::forget`: values of any type `serde` can write, kept in one table of the application's database and read back as the type asked for.
+- `kv::increment` and `kv::decrement`: counters that hand out each number once, across processes.
+- `kv::scope` for the values of a user, a team, or anything else, with `all`, `keys`, and `clear`.
+- `KV_REMEMBER_SECONDS` remembers values that were read in memory.
+- `kv:get`, `kv:set`, `kv:forget`, and `kv:list`.
+- The read-only tools `kv_keys` and `kv_get` for agents, off by default, and an agent skill.
