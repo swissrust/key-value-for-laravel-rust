@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- Needs Laravel for Rust 0.2 and MCP for Laravel Rust 2. An application on Laravel for Rust 0.1 stays on version 0.2 of this package. Nothing else changes: no code or configuration of an application needs to be touched for this package.
+
 ## 0.2.1
 
 - The documentation on docs.rs builds again. The framework's database needs a driver to build since Laravel for Rust 0.1.6; the feature `docs-rs` chooses SQLite for the documentation only. Nothing changes for applications.

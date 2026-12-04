@@ -5,6 +5,8 @@ use laravel::foundation::ServiceProvider;
 use crate::config::KvConfig;
 use crate::store::Memory;
 
+laravel::db::migrations!(fn migrations = "database/migrations");
+
 /// Registers the store: the migration for its table, the commands, and the tools for agents.
 ///
 /// ```no_run
@@ -25,8 +27,7 @@ impl ServiceProvider for KvServiceProvider {
         let config = app.config().section::<KvConfig>().clone();
 
         app.discover(env!("CARGO_CRATE_NAME"));
-        app.migrations()
-            .add(laravel::db::migrations!("database/migrations"));
+        app.migrations().add(migrations());
         app.instance(Memory::new(config.remember_seconds));
 
         mcp::skill("key-value", include_str!("../skills/key-value/SKILL.md"));
